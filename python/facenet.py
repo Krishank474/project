@@ -1,10 +1,12 @@
+import tensorflow as tf
+import keras
 import numpy as np
 from mtcnn import MTCNN
 from PIL import Image
 from numpy import asarray
 from sklearn.metrics.pairwise import cosine_similarity
 import keras
-from keras.models import load_model
+from tf.keras.models import load_model
 
 # Enable unsafe deserialization once before loading model
 keras.config.enable_unsafe_deserialization()
