@@ -1,12 +1,14 @@
 from fastapi import FastAPI
-from app.routes import celebrity_routes
+from models.face_request import FaceRequest
+from models.face_response import FaceResponse
+from services.matcher import find_matches
 
-app = FastAPI()
+app = FastAPI(title="Face Backend")
 
-app.include_router(celebrity_routes.router, prefix="/api/celebrity", tags=["celebrity"])
+@app.post("/match", response_model=FaceResponse)
+def match_faces(req: FaceRequest):
+    return find_matches(req)
 
-@app.get("/")
-def root():
-    return {"message": "FastAPI Celebrity API running 🚀"}
+# run: uvicorn app:app --reload
 
 
